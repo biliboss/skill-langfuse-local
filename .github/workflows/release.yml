@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract CHANGELOG section
+        id: changelog
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          # Extract the block for this version from CHANGELOG.md
+          awk "/^## \\[$TAG\\]/,/^## \\[/{print}" CHANGELOG.md | head -n -1 > /tmp/release-notes.md
+          # Fall back to empty notes if section not found (let GH generate from commits)
+          if [ ! -s /tmp/release-notes.md ]; then
+            echo "" > /tmp/release-notes.md
+          fi
+      - name: Create GitHub Release
+        run: |
+          if [ -s /tmp/release-notes.md ]; then
+            gh release create "$GITHUB_REF_NAME" \
+              --title "$GITHUB_REF_NAME" \
+              --notes-file /tmp/release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "$GITHUB_REF_NAME" \
+              --generate-notes
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

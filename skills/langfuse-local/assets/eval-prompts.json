@@ -1,0 +1,42 @@
+[
+  {
+    "query": "abre langfuse e me mostra os traces das últimas 2 horas do projeto my-app — quero ver se o hook tá enviando certo",
+    "should_trigger": true
+  },
+  {
+    "query": "qual ferramenta MCP tá com latência mais alta essa semana? vi que o Read tá demorando mais que o Bash nos meus traces",
+    "should_trigger": true
+  },
+  {
+    "query": "métricas DORA da semana passada — deployment frequency e lead time a partir dos meus commits no mcp-server",
+    "should_trigger": true
+  },
+  {
+    "query": "o langfuse local tá rodando? precisa subir o stack antes de codar — verifica se os containers estão up",
+    "should_trigger": true
+  },
+  {
+    "query": "show me the session log for session abc-123 — I want to see all turns and which tools were called in that CC session",
+    "should_trigger": true
+  },
+  {
+    "query": "como faço para configurar OpenTelemetry num projeto Python qualquer que não usa Langfuse — só quero traces no Jaeger",
+    "should_trigger": false
+  },
+  {
+    "query": "qual o preço do plano cloud do Langfuse para times maiores de 5 devs? estou avaliando migrar do self-hosted",
+    "should_trigger": false
+  },
+  {
+    "query": "abre o claude code no projeto ~/src/mukutu e começa uma nova sessão de pair programming comigo",
+    "should_trigger": false
+  },
+  {
+    "query": "qual lib Python devo usar para calcular DORA metrics a partir de dados do GitHub Actions — sem depender de Langfuse",
+    "should_trigger": false
+  },
+  {
+    "query": "métricas do meu time no Jira esta semana — cycle time e throughput dos tickets do sprint atual",
+    "should_trigger": false
+  }
+]

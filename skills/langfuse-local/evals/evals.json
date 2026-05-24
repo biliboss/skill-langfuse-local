@@ -1,0 +1,47 @@
+{
+  "skill_name": "langfuse-local",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "abre langfuse e me mostra os traces das últimas 2 horas",
+      "expected_output": "Opens localhost:3000 via playwright and prints recent trace summary for the past 2 hours",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "sobe o langfuse local e confirma que está rodando",
+      "expected_output": "Runs up.sh, waits for stack to be healthy, and confirms Langfuse is accessible at localhost:3000",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "mostra as métricas de latência e custo dos últimos traces",
+      "expected_output": "Runs metrics.py and displays latency percentiles and cost breakdown for recent traces",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "qual é o status do langfuse agora?",
+      "expected_output": "Runs status.sh and reports whether the Langfuse stack (docker compose) is up, down, or degraded",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "replay a sessão abc123 no langfuse",
+      "expected_output": "Runs replay-session.sh with session id abc123 and shows the replayed trace events in order",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "tail os logs do hook do langfuse em tempo real",
+      "expected_output": "Runs tail-hook-log.sh and streams the hook log output to the terminal in real time",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "derruba o langfuse local e libera as portas",
+      "expected_output": "Runs down.sh, stops docker compose stack, and confirms ports are freed",
+      "files": []
+    }
+  ]
+}

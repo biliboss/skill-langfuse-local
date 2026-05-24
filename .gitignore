@@ -1,0 +1,22 @@
+# build/state
+.build-progress.jsonl
+**/smoke-report.md
+**/.notebook-id
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+
+# editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# secrets (defense in depth — envless should own these)
+.env
+.env.local
+.env.*.local
