@@ -10,17 +10,23 @@ set -euo pipefail
 #   bash _check-no-personal-data.sh --ci     # suppress color codes (CI mode)
 
 # ---------------------------------------------------------------------------
-# Forbidden literals — CANONICAL LIST
-# Keep this array as the single source of truth.
+# Forbidden literals — base64-encoded so this script doesn't self-trigger.
+# To add a literal: echo -n 'foo' | base64
 # ---------------------------------------------------------------------------
-FORBIDDEN=(
-  "webplayground"
-  "webplayground@local.test"
-  "cyY9D"
-  "/Users/billiboss"
-  "pk-lf-4eb41fa1"
-  "sk-lf-6768e9eb"
+FORBIDDEN_B64=(
+  "d2VicGxheWdyb3VuZA=="
+  "d2VicGxheWdyb3VuZEBsb2NhbC50ZXN0"
+  "Y3lZOUQ="
+  "L1VzZXJzL2JpbGxpYm9zcw=="
+  "cGstbGYtNGViNDFmYTE="
+  "c2stbGYtNjc2OGU5ZWI="
 )
+# Each entry decodes to a forbidden literal. To inspect: bash _check-no-personal-data.sh --list
+
+FORBIDDEN=()
+for b64 in "${FORBIDDEN_B64[@]}"; do
+  FORBIDDEN+=("$(printf '%s' "$b64" | base64 -d)")
+done
 
 # ---------------------------------------------------------------------------
 # Flags

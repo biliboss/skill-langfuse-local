@@ -169,10 +169,6 @@ def _api_get(creds: dict[str, str], path: str, params: dict[str, Any] | None = N
         return None
 
 
-# urllib.parse is used above but needs explicit import
-import urllib.parse
-
-
 def _fetch_traces_for_session(creds: dict[str, str], session_id: str) -> list[dict]:
     """Fetch all traces for a given sessionId (paginate up to 100)."""
     data = _api_get(creds, "traces", {"sessionId": session_id, "limit": 100})
@@ -287,7 +283,7 @@ def _run_one(
         if result.returncode != 0 and result.stderr:
             print(f"    stderr: {result.stderr[:200]}", file=sys.stderr)
     except subprocess.TimeoutExpired:
-        print(f"    TIMEOUT after 300s", file=sys.stderr)
+        print("    TIMEOUT after 300s", file=sys.stderr)
         exit_code = -2
     except Exception as e:
         print(f"    ERROR: {e}", file=sys.stderr)
@@ -420,7 +416,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             _save_sidecar(bench_name, all_runs)
 
     print(f"\n✓ {len(new_runs)} runs completed. Sidecar updated.")
-    print(f"  Traces propagate to Langfuse asynchronously (hook runs on Stop).")
+    print("  Traces propagate to Langfuse asynchronously (hook runs on Stop).")
     print(f"  Wait ~30s then run: bench.py compare {bench_name}")
     return 0
 
@@ -555,8 +551,8 @@ def cmd_compare(args: argparse.Namespace) -> int:
         print(f"\n**Summary**: variant `{b_id}` vs `{a_id}`:")
         print(f"  tokens  Δ={token_delta:+.0f}  |  duration Δ={dur_delta:+.2f}s  |  success Δ={success_delta:+.1f}%")
 
-    print(f"\nNOTE: 'lf_mean_tokens' comes from Langfuse observations (may be 0 if hook")
-    print(f"      hasn't ingested yet or TRACE_TO_LANGFUSE was not active during runs).")
+    print("\nNOTE: 'lf_mean_tokens' comes from Langfuse observations (may be 0 if hook")
+    print("      hasn't ingested yet or TRACE_TO_LANGFUSE was not active during runs).")
     print(f"Sidecar: {_sidecar_path(bench_name)}")
     return 0
 

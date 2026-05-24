@@ -1,0 +1,8 @@
+# Ruff config — minimal allowlist for legitimate patterns
+line-length = 120
+target-version = "py312"
+
+[lint]
+# E731: lambda assignments are idiomatic in metrics.py for group_key_fn dispatch
+# E402: module-level imports may appear after type-only `from __future__` block
+extend-ignore = ["E731"]
