@@ -11,7 +11,7 @@ jobs:
     name: shellcheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ludeeus/action-shellcheck@master
         with:
           severity: error
@@ -20,7 +20,7 @@ jobs:
     name: python-lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
@@ -36,7 +36,7 @@ jobs:
           - skills/langfuse-local/evals/evals.json
           - skills/langfuse-local/assets/eval-prompts.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Validate ${{ matrix.file }}
         run: jq -e '.' < "${{ matrix.file }}"
 
@@ -44,7 +44,7 @@ jobs:
     name: lint-no-personal-data
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check no personal data
         run: bash skills/langfuse-local/scripts/_check-no-personal-data.sh
 
@@ -52,7 +52,7 @@ jobs:
     name: smoke-install
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Prepare target directory
         run: mkdir -p "$HOME/.agents/skills"
       - name: Run setup.sh
